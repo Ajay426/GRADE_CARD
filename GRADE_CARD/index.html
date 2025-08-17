@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+
+    <title>GRADE CARD</title>
+    <style>
+        .card-body {
+            height: 125px;
+        }
+
+        #main {
+            transition: background-color 0.5s ease-in;
+        }
+
+        .card-header {
+            transition: background-color 0.5s ease-in;
+        }
+    </style>
+    <script>
+
+        window.onload = function () {
+            let name = prompt("Hey! Please Enter Your name:")
+            if (name) {
+                document.getElementById("user").innerHTML = " Welcome," + name + "!"
+            } else {
+                document.getElementById("user").innerHTML = "Welcome! Guest!"
+            }
+        }
+
+
+
+        function add() {
+            if (
+                document.getElementById("s1").value.trim() === "" ||
+                document.getElementById("s2").value.trim() === "" ||
+                document.getElementById("s3").value.trim() === "" ||
+                document.getElementById("s4").value.trim() === "" ||
+                document.getElementById("s5").value.trim() === ""
+            ) {
+                alert("Please fill in all the fields!");
+            } else {
+
+
+
+                let num1 = Number(document.getElementById("s1").value)
+                let num2 = Number(document.getElementById("s2").value)
+                let num3 = Number(document.getElementById("s3").value)
+                let num4 = Number(document.getElementById("s4").value)
+                let num5 = Number(document.getElementById("s5").value)
+                if (num1 < 0 || num1 > 100 ||
+                    num2 < 0 || num2 > 100 ||
+                    num3 < 0 || num3 > 100 ||
+                    num4 < 0 || num4 > 100 ||
+                    num5 < 0 || num5 > 100) {
+                    alert("Please enter a valid Marks between 0 and 100 !")
+                } else if (num1 == 0 || num1 < 35 || num2 == 0 || num2 < 35 || num3 == 0 || num3 < 35 || num4 == 0 || num4 < 35 || num5 == 0 || num5 < 35) {
+                    let Answer = num1 + num2 + num3 + num4 + num5;
+                    let per = Answer / 5;
+                    let gra, res;
+
+                    document.getElementById("total").innerHTML = Answer;
+                    document.getElementById("percentage").innerHTML = per;
+                    if (per >= 90 && per <= 100) {
+
+                        res = "Failed";
+                        gra = "O";
+
+                        document.getElementById("result").innerHTML = res;
+                        document.getElementById("main").style.backgroundColor = "red"
+                        let headers = document.getElementsByClassName("card-header");
+                        for (let i = 0; i < headers.length; i++) {
+                            headers[i].style.backgroundColor = "red";
+                        }
+
+                    } else if (per >= 80 && per <= 90) {
+
+                        res = "Failed, Not good";
+                        gra = "E";
+
+                        document.getElementById("result").innerHTML = res;
+                        document.getElementById("main").style.backgroundColor = "red"
+                        let headers = document.getElementsByClassName("card-header");
+                        for (let i = 0; i < headers.length; i++) {
+                            headers[i].style.backgroundColor = "red";
+                        }
+
+                    } else if (per >= 70 && per <= 80) {
+                        res = " Failed, Keep Going!";
+                        gra = "A";
+                        document.getElementById("result").innerHTML = res;
+                        document.getElementById("main").style.backgroundColor = "red"
+                        let headers = document.getElementsByClassName("card-header");
+                        for (let i = 0; i < headers.length; i++) {
+                            headers[i].style.backgroundColor = "red";
+                        }
+
+                    }
+                    else if (per >= 60 && per <= 70) {
+                        res = "Failed, you can do even better";
+                        gra = "B";
+
+                        document.getElementById("result").innerHTML = res;
+                        document.getElementById("main").style.backgroundColor = "red"
+                        let headers = document.getElementsByClassName("card-header");
+                        for (let i = 0; i < headers.length; i++) {
+                            headers[i].style.backgroundColor = "red";
+                        }
+
+                    }
+                    else if (per >= 50 && per <= 60) {
+                        res = "failed, need to improve";
+                        gra = "C";
+
+                        document.getElementById("result").innerHTML = res;
+                        document.getElementById("main").style.backgroundColor = "red"
+                        let headers = document.getElementsByClassName("card-header");
+                        for (let i = 0; i < headers.length; i++) {
+                            headers[i].style.backgroundColor = "red";
+                        }
+
+                    }
+                    else if (per >= 40 && per <= 50) {
+                        res = "failed";
+                        gra = "D";
+
+                        document.getElementById("result").innerHTML = res;
+                        document.getElementById("main").style.backgroundColor = "red"
+                        let headers = document.getElementsByClassName("card-header");
+                        for (let i = 0; i < headers.length; i++) {
+                            headers[i].style.backgroundColor = "red";
+                        }
+
+                    } else if (per < 40) {
+                        res = "Failed, Not Well ";
+                        gra = "F";
+
+                        document.getElementById("result").innerHTML = res;
+                        document.getElementById("main").style.backgroundColor = "RED"
+                        let headers = document.getElementsByClassName("card-header");
+                        for (let i = 0; i < headers.length; i++) {
+                            headers[i].style.backgroundColor = "red";
+                        }
+                    }
+                }
+
+
+                // if all ok then it will Work
+
+
+
+                else {
+
+                    let Answer = num1 + num2 + num3 + num4 + num5;
+                    let per = Answer / 5;
+                    let gra, res;
+
+                    document.getElementById("total").innerHTML = Answer;
+                    document.getElementById("percentage").innerHTML = per;
+                    if (per >= 90 && per <= 100) {
+
+                        res = "Passed, Well done!";
+                        gra = "O";
+                        document.getElementById("grade").innerHTML = gra;
+                        document.getElementById("result").innerHTML = res;
+                        document.getElementById("main").style.backgroundColor = "#5c8c86"
+                        let headers = document.getElementsByClassName("card-header");
+                        for (let i = 0; i < headers.length; i++) {
+                            headers[i].style.backgroundColor = "#5c8c86";
+                        }
+
+                    } else if (per >= 80 && per <= 90) {
+
+                        res = "Passed, good job!";
+                        gra = "E";
+                        document.getElementById("grade").innerHTML = gra;
+                        document.getElementById("result").innerHTML = res;
+                        document.getElementById("main").style.backgroundColor = "#5c8c86"
+                        let headers = document.getElementsByClassName("card-header");
+                        for (let i = 0; i < headers.length; i++) {
+                            headers[i].style.backgroundColor = "#5c8c86";
+                        }
+
+                    } else if (per >= 70 && per <= 80) {
+                        res = " passed, Keep Going!";
+                        gra = "A";
+                        document.getElementById("grade").innerHTML = gra;
+                        document.getElementById("result").innerHTML = res;
+                        document.getElementById("main").style.backgroundColor = "#5c8c86"
+                        let headers = document.getElementsByClassName("card-header");
+                        for (let i = 0; i < headers.length; i++) {
+                            headers[i].style.backgroundColor = "#5c8c86";
+                        }
+
+                    }
+                    else if (per >= 60 && per <= 70) {
+                        res = "Passed, you can do even better";
+                        gra = "B";
+                        document.getElementById("grade").innerHTML = gra;
+                        document.getElementById("result").innerHTML = res;
+                        document.getElementById("main").style.backgroundColor = "#5c8c86"
+                        let headers = document.getElementsByClassName("card-header");
+                        for (let i = 0; i < headers.length; i++) {
+                            headers[i].style.backgroundColor = "#5c8c86";
+                        }
+
+                    }
+                    else if (per >= 50 && per <= 60) {
+                        res = "Passed, need to improve";
+                        gra = "C";
+                        document.getElementById("grade").innerHTML = gra;
+                        document.getElementById("result").innerHTML = res;
+                        document.getElementById("main").style.backgroundColor = "#5c8c86"
+                        let headers = document.getElementsByClassName("card-header");
+                        for (let i = 0; i < headers.length; i++) {
+                            headers[i].style.backgroundColor = "#5c8c86";
+                        }
+
+                    }
+                    else if (per >= 40 && per <= 50) {
+                        res = "Passed";
+                        gra = "D";
+                        document.getElementById("grade").innerHTML = gra;
+                        document.getElementById("result").innerHTML = res;
+                        document.getElementById("main").style.backgroundColor = "#5c8c86"
+                        let headers = document.getElementsByClassName("card-header");
+                        for (let i = 0; i < headers.length; i++) {
+                            headers[i].style.backgroundColor = "#5c8c86";
+                        }
+
+                    } else if (per < 40) {
+                        res = "Failed, Not Well ";
+                        gra = "F";
+                        document.getElementById("grade").innerHTML = gra;
+                        document.getElementById("result").innerHTML = res;
+                        document.getElementById("main").style.backgroundColor = "RED"
+                        let headers = document.getElementsByClassName("card-header");
+                        for (let i = 0; i < headers.length; i++) {
+                            headers[i].style.backgroundColor = "red";
+                        }
+                    }
+                }
+            }
+        }
+
+
+
+
+
+    </script>
+</head>
+
+<body>
+    <center>
+        <h1 id="user"
+            style="font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; font-size: xx-large; font-weight: bold;">
+        </h1>
+    </center>
+    <div class="jumbotron jumbotron-fluid">
+        <div class="container">
+
+            <h1 class="display-4"
+                style="font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;">
+                Check Your Result</h1>
+            <small id="emailHelp" class="form-text text-muted">We'll never share your Result with anyone .</small>
+            <div class="form-group">
+                <label for="exampleInputEmail1"> Hindi</label>
+                <input type="number" class="form-control" id="s1" aria-describedby="emailHelp"
+                    placeholder="Enter Marks here!">
+
+            </div>
+            <div class="form-group">
+                <label for="exampleInputnumber1"> English</label>
+                <input type="number" class="form-control" id="s2" placeholder="Enter Marks here!">
+            </div>
+            <div class="form-group">
+                <label for="exampleInputnumber1"> Maths</label>
+                <input type="number" class="form-control" id="s3" placeholder="Enter Marks here!">
+            </div>
+            <div class="form-group">
+                <label for="exampleInputnumber1"> Science</label>
+                <input type="number" class="form-control" id="s4" placeholder="Enter Marks here!">
+            </div>
+            <div class="form-group">
+                <label for="exampleInputnumber1"> S.S.T</label>
+                <input type="number" class="form-control" id="s5" placeholder="Enter Marks here!">
+            </div>
+
+            <button type="submit" class="btn btn-primary" onclick="add()">Calculate Result</button>
+
+        </div>
+    </div>
+    <div class="card">
+        <h5 class="card-header" id="main">RESULT</h5>
+        <div class="big-card">
+            <div class="container">
+                <div class="row row-cols-2">
+                    <div class="col">
+                        <div class="card">
+                            <div class="card-header">
+                                Total
+                            </div>
+                            <div class="card-body">
+
+                                <p class="card-text">Total Marks</p>
+                                <div id="total">. . . . . . .</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card">
+                            <div class="card-header">
+                                Grade
+                            </div>
+                            <div class="card-body">
+
+                                <p class="card-text">Your grade</p>
+                                <div id="grade">. . . . . . .</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card">
+                            <div class="card-header">
+                                Percentage
+                            </div>
+                            <div class="card-body">
+
+                                <p class="card-text">Your percentage</p>
+                                <div id="percentage">. . . . . . .</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card">
+                            <div class="card-header">
+                                Result
+                            </div>
+                            <div class="card-body">
+
+                                <p class="card-text">Your result</p>
+                                <div id="result">. . . . . . .</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="AboutMe">
+        <center style="font-size: larger; font-weight: bold;">Follow me on linkedin</center>
+    </div>
+
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+        integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"
+        integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
+        integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
